@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>catppuccin-prose shot</title>
+<!-- Rendered by render.sh as shots/before.png and shots/after.png (?mode=before|after). A mock-up of the terminal drawn with the mod's exact colors. -->
+<style>
+  :root {
+    --base: #1e1e2e; --text: #cdd6f4; --sub: #a6adc8; --overlay: #9399b2; --rule: #585b70;
+    --peach: #fab387; --rose: #f38ba8; --mauve: #cba6f7; --sky: #89b4fa; --cream: #f9e2af; --teal: #94e2d5;
+    --mono: "JetBrainsMono Nerd Font Mono", "Sarasa Mono TC", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 760px; height: 520px; overflow: hidden; background: var(--base); }
+  body { padding: 22px 26px; font: 15px/22px var(--mono); color: var(--text); }
+  .row { display: flex; }
+  .gutter { width: 2ch; flex: none; color: var(--overlay); }
+  .body { flex: 1; }
+  .gap { height: 22px; }
+  b { font-weight: 700; }
+  .after h2 { font: 700 15px/22px var(--mono); color: var(--peach); }
+  .after b { color: var(--rose); }
+  .after code { color: var(--mauve); font: inherit; }
+  .after a { color: var(--sky); text-decoration: underline; }
+  .after .li::before { content: "• "; color: var(--teal); }
+  .after table th { color: var(--cream); font-weight: 700; }
+  .before h2 { font: 700 15px/22px var(--mono); }
+  .before code { color: var(--mauve); font: inherit; }
+  .before a { color: var(--text); text-decoration: none; }
+  .before .li::before { content: "- "; color: var(--text); }
+  .before .gap.loose { display: none; }
+  table { border-collapse: separate; border-spacing: 3ch 0; margin-left: -2ch; font: inherit; }
+  th, td { text-align: left; padding: 0; vertical-align: top; }
+  .after tr > * { border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  .before table { border-spacing: 0; margin-left: 0; }
+  .before th, .before td { border: 1px solid var(--rule); padding: 0 1ch; }
+  .prompt { position: absolute; left: 26px; right: 26px; bottom: 20px; color: var(--overlay); border-top: 1px solid var(--rule); padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="row" id="reply">
+  <div class="gutter" id="dot">•</div>
+  <div class="body">
+    <h2>## What changed</h2>
+    <div class="gap"></div>
+    <p>Replies now read like <b>Codex</b>: soft colors and room to breathe.</p>
+    <div class="gap"></div>
+    <div class="li"><b>Headings</b> in peach, bold in rose.</div>
+    <div class="gap loose"></div>
+    <div class="li">Links like <a>catppuccin.com</a> in sky blue.</div>
+    <div class="gap loose"></div>
+    <div class="li">Inline <code>code</code> in mauve.</div>
+    <div class="gap"></div>
+    <table>
+      <tr><th>Part</th><th>Color</th></tr>
+      <tr><td>Table header</td><td>Cream</td></tr>
+      <tr><td>List bullet</td><td>Teal</td></tr>
+    </table>
+    <div class="gap"></div>
+    <p>中文與 English 混排也對齊。</p>
+  </div>
+</div>
+<div class="prompt">&gt; </div>
+<script>
+  const mode = new URLSearchParams(location.search).get('mode') === 'before' ? 'before' : 'after'
+  document.body.classList.add(mode)
+  if (mode === 'before') {
+    document.getElementById('dot').textContent = '⏺'
+    document.querySelectorAll('h2').forEach(h => { h.textContent = h.textContent.replace(/^#+\s*/, '') })
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "catppuccin-prose",
+  "metadata": { "description": "Codex-style, Catppuccin-colored replies for Claude Code in the terminal." },
+  "owner": { "name": "Hannah" },
+  "plugins": [{ "name": "catppuccin-prose", "source": "./" }]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "catppuccin-prose",
+  "version": "1.0.0",
+  "author": { "name": "Hannah" },
+  "license": "MIT",
+  "description": "Draws Claude Code's terminal replies Codex-style: Catppuccin Mocha colors for headings, bold, links and tables, with a blank line between blocks."
+}
