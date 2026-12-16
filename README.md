@@ -26,6 +26,7 @@ catppuccin-prose is a [Claude Code](https://docs.anthropic.com/en/docs/claude-co
 | List bullets | Teal `#94e2d5` |
 | Table header row | Cream `#f9e2af`, bold, with a thin rule under each row |
 | Spacing | One blank line between paragraphs, list items, headings and tables |
+| Your own prompt rows | Soft gray band `#585b70` with white text and a rose `›`, half a row of padding above and below |
 
 The first line of each reply gets a small gray `•` with everything indented two columns beside it. Column widths in tables count CJK characters as two cells, so mixed Chinese and English tables line up.
 

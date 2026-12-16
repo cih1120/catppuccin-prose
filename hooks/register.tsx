@@ -11,9 +11,40 @@ const CREAM = '#f9e2af'
 const TEAL = '#94e2d5'
 const GRAY = '#9399b2'
 const RULE = '#585b70'
+const PROMPT_ROW = '#585b70'
+const PROMPT_TEXT = '#ffffff'
 const COLUMN_GAP = 3
+const FALLBACK_COLUMNS = 240
 
 export const register: Register = on => {
+  on('ui.render', { component: 'UserMessage' }, ($, e, next) => {
+    if (e.surface !== 'terminal' || e.props.origin.kind !== 'composer') {
+      return next(e)
+    }
+
+    const { Box, Text } = $.ui.resolve(e)
+    const edge = (glyph: string) => (
+      <Box height={1} overflow="hidden">
+        <Text color={PROMPT_ROW}>{glyph.repeat(e.viewport?.columns ?? FALLBACK_COLUMNS)}</Text>
+      </Box>
+    )
+
+    return (
+      <Box flexDirection="column">
+        {edge('▄')}
+        <Box flexDirection="row" backgroundColor={PROMPT_ROW} paddingRight={1}>
+          <Box width={2} flexShrink={0}>
+            <Text color={ROSE} backgroundColor={PROMPT_ROW}>›</Text>
+          </Box>
+          <Box flexGrow={1} flexShrink={1}>
+            <Text color={PROMPT_TEXT} backgroundColor={PROMPT_ROW}>{e.props.text}</Text>
+          </Box>
+        </Box>
+        {edge('▀')}
+      </Box>
+    )
+  })
+
   on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
     if (e.surface !== 'terminal' || e.props.isSummary === true) {
       return next(e)
