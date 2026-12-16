@@ -6,7 +6,7 @@ chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 shoot() { "$chrome" --headless=new --disable-gpu --hide-scrollbars --window-size="$1" --force-device-scale-factor="$2" --screenshot="$(pwd)/$3" "file://$(pwd)/$4" 2>/dev/null; }
 mkdir -p shots ../screenshots
 for mode in before after; do
-  shoot 760,520 2 "shots/$mode.png" "shot.html?mode=$mode"
+  shoot 760,560 2 "shots/$mode.png" "shot.html?mode=$mode"
   cp "shots/$mode.png" "../screenshots/$mode.png"
 done
 shoot 1280,640 1 cover.png cover.html

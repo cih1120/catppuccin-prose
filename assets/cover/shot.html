@@ -11,7 +11,7 @@
     --mono: "JetBrainsMono Nerd Font Mono", "Sarasa Mono TC", ui-monospace, Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 760px; height: 520px; overflow: hidden; background: var(--base); }
+  html, body { width: 760px; height: 560px; overflow: hidden; background: var(--base); }
   body { padding: 22px 26px; font: 15px/22px var(--mono); color: var(--text); }
   .row { display: flex; }
   .gutter { width: 2ch; flex: none; color: var(--overlay); }
@@ -34,10 +34,16 @@
   .after tr > * { border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
   .before table { border-spacing: 0; margin-left: 0; }
   .before th, .before td { border: 1px solid var(--rule); padding: 0 1ch; }
+  .ask { margin: 0 -26px 22px; padding: 0 26px; display: flex; }
+  .ask .chev { width: 2ch; flex: none; }
+  .after .ask { background: #585b70; color: #ffffff; padding-top: 11px; padding-bottom: 11px; }
+  .after .ask .chev { color: var(--rose); }
+  .before .ask { background: #6272a4; color: #ffffff; }
   .prompt { position: absolute; left: 26px; right: 26px; bottom: 20px; color: var(--overlay); border-top: 1px solid var(--rule); padding-top: 10px; }
 </style>
 </head>
 <body>
+<div class="ask"><span class="chev" id="chev">›</span><span>Can you make replies look like Codex?</span></div>
 <div class="row" id="reply">
   <div class="gutter" id="dot">•</div>
   <div class="body">
@@ -66,6 +72,7 @@
   document.body.classList.add(mode)
   if (mode === 'before') {
     document.getElementById('dot').textContent = '⏺'
+    document.getElementById('chev').textContent = '❯'
     document.querySelectorAll('h2').forEach(h => { h.textContent = h.textContent.replace(/^#+\s*/, '') })
   }
 </script>
